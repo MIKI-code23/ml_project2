@@ -6,7 +6,10 @@ CXX_COMPILER := g++
 
 # Source files.
 # Todo: Add these later: source/driver/button/rpi.cpp source/driver/gpio/rpi.cpp \ source/driver/led/rpi.cpp \ 
-SOURCE_FILES := source/main.cpp \
+SOURCE_FILES := source/driver/button/rpi.cpp \
+                source/driver/gpio/rpi.cpp \
+			    source/driver/led/rpi.cpp \
+                source/main.cpp \
 				source/ml/dense_layer/dense_layer.cpp \
 				source/ml/dense_layer/stub.cpp \
 				source/ml/neural_network/single_layer.cpp \

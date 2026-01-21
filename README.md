@@ -1,40 +1,14 @@
-# Projekt 2 i maskininlärning
-Neuralt nätverk implementerat i C++, applicerat på RPI.
+# Utvärdering
 
-## Kompilering samt körning av programmet
-För att kunna kompilera koden, se till att du har `build-essential` samt `libgpiod` installerat:
+## 1. Vad lärde jag mig av projektet?
+Jag fick repetera och fräscha upp mycket av det vi gjort tidigare, särskilt C++-struktur, hur man bygger upp ett projekt med flera filer och hur man testar funktionalitet på ett rimligt sätt. Jag lärde mig också mer om hur ett enkelt neuralt nätverk kan tränas och användas för prediktion, samt hur viktigt det är att ha bra testmöjligheter när hårdvara strular.
 
-```bash
-sudo apt -y update
-sudo apt -y install build-essential libgpiod-dev
-```
+## 2. Vad var lätt/svårt?
+Det som kändes lättast var att förstå idén med träningsdata och att få själva träningsloopen/prediktionen att fungera.  
+Det svåraste var att komma igång med kodandet eftersom jag hade glömt en del från innan LIA:n, och jag fastnade också på kopplingen till Raspberry Pi GPIO (knappar/LED). Det blev mycket felsökning kring hårdvara och miljö, vilket tog tid.
 
-Tack vara den bifogade makefilen kan du sedan när som helst kompilera och köra programmet via följande kommando (i denna katalog):
+## 3. Vad hade jag velat ha lärt mig mer innan projektet?
+Jag hade velat ha bättre koll på Raspberry Pi/GPIO redan från början, t.ex. hur man sätter upp och felsöker knappar/LED i C++ och vad som brukar krångla med drivrutiner och rättigheter. Jag hade också velat repetera lite mer kring projektstruktur/byggsystem (Makefile) så att jag snabbare kunde testa och iterera.
 
-```bash
-make
-```
-
-Du kan också enbart bygga programmet utan att köra det efteråt via följande kommando:
-
-```bash
-make build
-```
-
-Du kan köra programmet utan att kompilera innan via följande kommando:
-
-```bash
-make run
-```
-
-Du kan också ta bort kompilerade filer via följande kommando:
-
-```bash
-make clean
-```
-
-Om du kör på en Raspberry Pi, lägg till flaggan `-DRPI` under `COMPILER_FLAGS` i makefilen, såsom visas nedan:
-
-```bash
-COMPILER_FLAGS := -Wall -Werror -std=c++17 -I$(INC_DIR) $(LINK_LIBS) -DRPI
-```
+## 4. Övriga kommentarer
+Jag vill tacka Erik för hjälpen under projektet — utan den hjälpen hade jag nog inte kommit vidare. Jag fick även stöd av Olle. Även om jag inte fick GPIO-delen att fungera helt som jag tänkt, lyckades jag lägga till en simulering i projektet så att jag åtminstone kunde testa prediktionen utan hårdvaran.

@@ -1,40 +1,67 @@
-# Application target.
-TARGET := project2
+# ==============================
+# Build targets
+# ==============================
+#
+#  make            -> build + run simulation binary (for laptop/desktop)
+#  make sim        -> build simulation binary
+#  make sim-run    -> run simulation (ARGS="--interactive" etc.)
+#
+#  make rpi        -> build Raspberry Pi binary (links libgpiod)
+#  make rpi-run    -> run on Raspberry Pi (requires GPIO + libgpiod)
+#
+# Examples:
+#   make sim-run ARGS="--interactive"
+#   make sim-run ARGS="--random 20 --seed 42"
+#
 
-# C++ compiler.
-CXX_COMPILER := g++
+# Compilers / flags
+CXX := g++
+INC_DIR := include
+CXXFLAGS_BASE := -Wall -Werror -std=c++17 -I$(INC_DIR)
 
-# Source files.
-# Todo: Add these later: source/driver/button/rpi.cpp source/driver/gpio/rpi.cpp \ source/driver/led/rpi.cpp \ 
-SOURCE_FILES := source/driver/button/rpi.cpp \
-                source/driver/gpio/rpi.cpp \
-			    source/driver/led/rpi.cpp \
-                source/main.cpp \
-				source/ml/dense_layer/dense_layer.cpp \
-				source/ml/dense_layer/stub.cpp \
-				source/ml/neural_network/single_layer.cpp \
+# ML sources (platform-independent)
+ML_SOURCES := \
+    source/ml/dense_layer/dense_layer.cpp \
+    source/ml/dense_layer/stub.cpp \
+    source/ml/neural_network/single_layer.cpp
 
-# Main include directory.
-INC_DIR := include/
+MAIN_SOURCE := source/main.cpp
 
-# Linked libraries.
-LINK_LIBS := -lgpiod
+# Raspberry Pi GPIO sources
+RPI_SOURCES := \
+    source/driver/button/rpi.cpp \
+    source/driver/gpio/rpi.cpp \
+    source/driver/led/rpi.cpp
 
-# Compiler flags. 
-# Add flag -DRPI when compiling for Raspberry Pi.
-COMPILER_FLAGS := -Wall -Werror -std=c++17 -I$(INC_DIR) $(LINK_LIBS)
+# Output binaries
+SIM_TARGET := project2_sim
+RPI_TARGET := project2_rpi
 
-# Build and run the application as default.
-default: build run
+.PHONY: default sim sim-run rpi rpi-run clean
 
-# Build the application.
-build:
-	@$(CXX_COMPILER) $(SOURCE_FILES) -o $(TARGET) $(COMPILER_FLAGS)
+default: sim-run
 
-# Run the application.
-run:
-	@./$(TARGET)
+# ------------------------------
+# Simulation build (no libgpiod)
+# ------------------------------
+sim: $(SIM_TARGET)
 
-# Clean the application.
+$(SIM_TARGET): $(MAIN_SOURCE) $(ML_SOURCES)
+	@$(CXX) $(MAIN_SOURCE) $(ML_SOURCES) -o $(SIM_TARGET) $(CXXFLAGS_BASE)
+
+sim-run: sim
+	@./$(SIM_TARGET) --simulate $(ARGS)
+
+# ------------------------------
+# Raspberry Pi build (libgpiod)
+# ------------------------------
+rpi: $(RPI_TARGET)
+
+$(RPI_TARGET): $(MAIN_SOURCE) $(ML_SOURCES) $(RPI_SOURCES)
+	@$(CXX) $(MAIN_SOURCE) $(ML_SOURCES) $(RPI_SOURCES) -o $(RPI_TARGET) $(CXXFLAGS_BASE) -DRPI -lgpiod
+
+rpi-run: rpi
+	@./$(RPI_TARGET) $(ARGS)
+
 clean:
-	@rm -f $(TARGET)
+	@rm -f $(SIM_TARGET) $(RPI_TARGET)

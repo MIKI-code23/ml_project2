@@ -1,9 +1,10 @@
+//! @note Bra jobbat även här!
 /**
- * @file single_layer.cpp
  * @brief Implementation of SingleLayer neural network.
  */
 #include "ml/neural_network/single_layer.h"
 
+//! @note Placera standardheaders ovanför lokala headers.
 #include <algorithm>
 
 namespace ml::neural_network
@@ -21,6 +22,7 @@ SingleLayer::SingleLayer(ml::dense_layer::Interface& hiddenLayer,
 {
 }
 
+//! @note Som jag skrev i headerfilen bör denna metod markeras noexcept.
 const std::vector<double>& SingleLayer::predict(const std::vector<double>& input)
 {
     // Feed forward through hidden → output layers
@@ -31,6 +33,10 @@ const std::vector<double>& SingleLayer::predict(const std::vector<double>& input
 
 bool SingleLayer::train(std::uint32_t epochCount, double learningRate) noexcept
 {
+    //! @note Placera helst parenteser runt villkoren. Dels tydliggör du din avsikt, dels slipper
+    //!       du varningar om att du förlitar dig på "operator precedence", dvs. du förlitar dig på
+    //!       att operator == går för ||. Detta stämmer ju, så det fungerar, men om du analyserar
+    //!       din kod med ett statiskt analysverktyg hade du förmodligen fått en varning om detta.
     if (myTrainSetCount == 0U || epochCount == 0U || learningRate <= 0.0)
     {
         return false;

@@ -1,3 +1,4 @@
+//! @note Ser perfekt ut (referensmodellen från L18-L19 med tillägg av reinitParams())?
 /**
  * @brief Dense layer implementation.
  */

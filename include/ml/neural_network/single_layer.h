@@ -1,5 +1,5 @@
+//! @note Snyggt!
 /**
- * @file single_layer.h
  * @brief Simple neural network with one hidden and one output layer.
  */
 #pragma once
@@ -36,6 +36,8 @@ public:
     /**
      * @brief Predict output from input.
      */
+    //! @note Denna metod bör kunna märkas noexcept; du omallokerar inte vektorer och kastar
+    //!       inte undantag heller.
     const std::vector<double>& predict(const std::vector<double>& input) override;
 
     /**
@@ -48,6 +50,7 @@ public:
     bool train(std::uint32_t epochCount, double learningRate = 0.01) noexcept;
 
     // Disable copy/move
+    //! @note Snyggt!
     SingleLayer() = delete;
     SingleLayer(const SingleLayer&) = delete;
     SingleLayer(SingleLayer&&) = delete;
@@ -55,6 +58,7 @@ public:
     SingleLayer& operator=(SingleLayer&&) = delete;
 
 private:
+    //! @note Medlemsvariablerna kan/bör dokumenteras.
     ml::dense_layer::Interface& myHiddenLayer;
     ml::dense_layer::Interface& myOutputLayer;
     const std::vector<std::vector<double>>& myTrainInput;

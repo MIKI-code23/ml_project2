@@ -1,3 +1,4 @@
+//! @note Ser perfekt ut (referensmodellen från L18-L19 med tillägg av resetParams())?
 /**
  * @brief Dense layer implementation details.
  */
@@ -257,6 +258,9 @@ bool DenseLayer::optimize(const std::vector<double>& input, const double learnin
 // -----------------------------------------------------------------------------
 void DenseLayer::reinitParams() noexcept
 {
+    //! \note Utmärkt att du har lagt till denna; har träningen gått uselt startar vi då om från scratch.
+    //!       Annars är det risk att några parametrar är väldigt höga (exempelvis 1e6), vilket inte går
+    //!       att justera korrekt. Här återställs alla parametrar till [0.0, 1.0] => fungerar mycket bra.
     // Initialize all biases and weights with random starting values.
     for (std::size_t i{}; i < nodeCount(); ++i)
     {

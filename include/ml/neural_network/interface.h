@@ -1,5 +1,6 @@
+//! \note Utmärkt!
+
 /**
- * @file interface.h
  * @brief Neural network interface.
  */
 #pragma once

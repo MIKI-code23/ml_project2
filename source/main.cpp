@@ -83,6 +83,7 @@ void predict(ml::neural_network::Interface& network,
  *
  * @return true if parsed successfully, false otherwise.
  */
+//!  @bite Snyggt jobbat med denna funktion!
 bool parse4BitInput(const std::string& line, std::vector<double>& out)
 {
     out.clear();
@@ -121,6 +122,7 @@ bool parse4BitInput(const std::string& line, std::vector<double>& out)
 /**
  * @brief Run a terminal-based simulation that feeds inputs to the network.
  */
+//! @note Kul att se att du stödjer tillägg av command line argument för att styra exekveringen.
 int runSimulation(ml::neural_network::Interface& network, int argc, char** argv)
 {
     // Defaults.
@@ -181,6 +183,9 @@ int runSimulation(ml::neural_network::Interface& network, int argc, char** argv)
     ledDriver led{0U};
     bool prevState{false};
 
+    //! @note Oj, du kör med ett lambda, coolt! Detta passar utmärkt i detta fall, då kodsegmentet 
+    //!       bara används lokalt i funktionen. Jag kör oftast med rena funktioner, då jag tycker 
+    //!       att det ofast blir tydligare, men i fall som detta tycker att ett lambda passar bra.
     auto handleInput = [&](const std::vector<double>& input)
     {
         const std::vector<double> output{network.predict(input)};
@@ -247,6 +252,8 @@ int main(int argc, char** argv)
     // =========================
     // GPIO PINS (used only on Raspberry Pi builds)
     // =========================
+    //! \note Snyggt sätt att komma runt kompileringsvarningar om "unused variables", vilket leder 
+    //        till kompileringsfel i detta bygge (tack vare -Wall samt -Werror i makefilen).
     [[maybe_unused]] constexpr std::uint8_t ledPin{24U};
     [[maybe_unused]] constexpr std::uint8_t buttonPin0{17U};
     [[maybe_unused]] constexpr std::uint8_t buttonPin1{27U};
@@ -327,6 +334,7 @@ int main(int argc, char** argv)
         return runSimulation(network, argc, argv);
     }
 
+//! Snygg hantering vid bygge för RPi samt vid användning av stubbar när hårdvara saknas.
 #if defined(RPI)
     // Aliases for LED and button drivers.
     using ledDriver = driver::led::Rpi;
